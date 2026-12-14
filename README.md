@@ -20,7 +20,7 @@ Client repositories are private; architecture, trade-offs and measured results a
 
 | Project | Focus | Verified metrics & highlights |
 |---|---|---|
-| [agente-concierge](https://github.com/evertonresende/agente-concierge) | Stateful agent (Cloudflare Workers + DO SQLite) | Framework-free tool loop, **$0.0026/conversation**, 1,604 Vitest tests, 3-layer evals (**99.4%** dev / **91.7%** SHA-256-sealed holdout), zero-LLM-argument commit tool |
+| [agente-concierge](https://github.com/evertonresende/agente-concierge) | Stateful agent (Cloudflare Workers + DO SQLite) | Framework-free tool loop, **$0.0026/conversation**, Prompt Caching (`cache_control: ephemeral`), **1,702** Vitest tests, 3-layer evals (**99.4%** dev / **91.7%** SHA-256-sealed holdout), zero-LLM-argument commit tool |
 | [hybrid-voice-kit](https://github.com/evertonresende/hybrid-voice-kit) | Hybrid edge voice pipeline (Python, ONNX) | Local wake word/VAD/STT/TTS; frozen 0.5B linear head routes **57.0%** (102/179) locally at **92.2%** precision; `parakeet-v3-int8` WER **0.049753** on 200 FLEURS `pt_br`; **677** tests |
 | [ptbr-wakeword-trainer](https://github.com/evertonresende/ptbr-wakeword-trainer) | PyTorch wake-word training (pt-BR) | Speaker-disjoint Piper + Kokoro-82M synthesis, **84.2% recall** at 1.41 FA/h on unseen voices (`jabuti`), streaming TFLite vs ONNX parity **1.14e-5** |
 | [agent-evals-demo](https://github.com/evertonresende/agent-evals-demo) | Agent eval harness & CI gate (TypeScript) | 40 synthetic cases (10 adversarial: prompt injection, indirect tool injection, IDOR), numeric grounding guardrail, calibrated judge (26 hand labels) and CI gate — live run (`gemini-3.8-flash` + `gemini-4-hydrogen` judge): **0 unsafe replies**, **100%** intent/handoff/citations, **kappa 1.0**, **$0.37/run** |
@@ -30,6 +30,11 @@ Client repositories are private; architecture, trade-offs and measured results a
 ### Open-source contribution
 
 - **[devops-thiago/ThrillhouseBot#1429](https://github.com/devops-thiago/ThrillhouseBot/pull/1429)** *(merged PR)* — `+1,377 / -61` lines across 23 Java/Quarkus files: context budgeting (`DiffBudgetPlanner`) and indirect prompt-injection fencing for static analysis alerts in AI pull-request reviews.
+
+## Writing
+
+- **[When not to use an LLM: 1,458 benchmark calls in financial reconciliation](https://evertonresende.com/en/blog/when-not-to-use-llm)** ([PT](https://evertonresende.com/blog/when-not-to-use-llm)) — 1,458 calls (1.1M tokens) across 10 model configs vs deterministic Python `Decimal` rules, plus the same lens on Tazz ADR-08 and Coppay email triage.
+- **[Anatomy of stateful agents in production: Durable Objects, Prompt Caching and holdout evals](https://evertonresende.com/en/blog/stateful-agents-in-production)** ([PT](https://evertonresende.com/blog/stateful-agents-in-production)) — 5 production layers across Tazz, Davions Ion and `agente-concierge` (Durable Object + fencing tokens, 1h Prompt Caching, anti-poisoning compaction, safe tool writes, SHA-256 holdout evals).
 
 ## How I work
 
