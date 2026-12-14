@@ -1,33 +1,43 @@
 # Everton Resende
 
-**AI Engineer.** I build LLM, agent and RAG systems and ship them to production, from architecture to infrastructure, with TypeScript, Python, Cloudflare and AWS. 7+ years in software development.
+**AI Engineer** — production AI systems (stateful agents, Prompt Caching, CI-gated evals, MCP servers and compact edge models). 7+ years in software engineering across TypeScript, Python, Cloudflare and AWS.
 
-Open to remote work: international contracts, B2B contractor work, or full-time employment in Brazil (CLT).
+Open to remote work: international B2B contracts or full-time in Brazil (CLT).
 
-[evertonresende.com](https://evertonresende.com/en) · [CV (PDF)](https://evertonresende.com/cv-everton-resende-en.pdf) · [LinkedIn](https://www.linkedin.com/in/evertonresende) · [contato@evertonresende.com](mailto:contato@evertonresende.com)
+[evertonresende.com](https://evertonresende.com) ([EN](https://evertonresende.com/en)) · [CV (EN)](https://evertonresende.com/cv-everton-resende-en.pdf) · [CV (PT)](https://evertonresende.com/cv-everton-resende.pdf) · [LinkedIn](https://www.linkedin.com/in/evertonresende) · [contato@evertonresende.com](mailto:contato@evertonresende.com)
 
-## Public code
+## Production systems
 
-- [agent-evals-demo](https://github.com/evertonresende/agent-evals-demo): how I test an LLM support agent before a change ships. A golden set, metrics, an LLM judge checked against 26 hand labels, and a CI gate that fails on unsafe replies. Synthetic data.
-- [portfolio-everton](https://github.com/evertonresende/portfolio-everton): source code for evertonresende.com. React 19 Server Components on Cloudflare Workers, built with coding agents.
-- Cal.com: [#27636](https://github.com/calcom/cal.com/pull/27636) and [#27637](https://github.com/calcom/cal.com/pull/27637), both merged.
+Client repositories are private; architecture, trade-offs and measured results are documented in the case studies:
 
-## What I've put into production
+- **[Coppay](https://evertonresende.com/projects/coppay)** *(Fintech)* — Credit analysis pipeline (`gpt-oss-120b`) crossing CPF bureau data, Central Bank SCR and simulations into a fixed-schema analyst review at ~R$0.01/review (30-day reuse, 100 lookups/operator/day cap), plus Durable Object email triage and an anti-IDOR WhatsApp agent.
+- **[Tazz](https://evertonresende.com/projects/tazz)** *(Mobility)* — Stateful multi-channel support agent (Durable Objects + fencing tokens, 9 tools, 5-layer guardrail, calibrated judge 55/55, curated KB) and `tazz-mcp`. Same model, same 31 eval cases: passing cases went from **10 → 23** and handoffs dropped **80.6% → 38.7%**. Also ported 100+ Cloud Functions to 8 Cloudflare Workers (~47.5 h) and shipped the Pix double-entry ledger.
+- **[Davions](https://evertonresende.com/projects/davions)** *(SaaS)* — Production **Ion** agent with 1h Prompt Caching, 20× cheaper Haiku → Sonnet routing ($0.026/turn), history/tool-result compaction, human-confirmed writes, CI-enforced `ia_uso` cost metering and an OAuth 2.1 + MFA `admin-mcp` server (`dry_run` → HMAC `confirm_token`).
+- **[Rota Protegida](https://evertonresende.com/projects/rota-protegida)** *(Public education)* — 3-tier facial recognition cascade (IP camera SMD → Python/ONNX AuraFace + anti-bias quality gate → Cloudflare Vectorize → AWS Rekognition strictly in the gray zone → human review), cutting estimated cost **17–27×** vs raw Rekognition, with an 862-event AdaFace ablation and LGPD enforced in code.
+- **[Maximus](https://evertonresende.com/projects/maximus)** *(Healthcare)* — Clinical multimodal RAG chat (text, image, `gpt-4o-transcribe` voice) for anesthesiologists on the stateful OpenAI Responses API (`gpt-5.4`, 3 segregated `file_search` vector stores, disconnect-resilient SSE, 900s thread lease, `FOR UPDATE SKIP LOCKED` sweeper) plus structured-output TSA practice questions.
 
-- **Tazz**, a ride-hailing app: a support agent with evals, guardrails and an LLM judge, where a person reviews every draft. Keeping the same model, a new prompt and guardrail raised passing eval cases from 10 to 23 of 31. [Case study](https://evertonresende.com/en/projects/tazz)
-- **Dental Smart**, a SaaS used by ~20 dental clinics: Whisper transcribes the visit and Llama 3.3 70B writes the clinical note into the patient record, as a draft for the dentist to review. [Case study](https://evertonresende.com/en/projects/dental-smart)
-- **Maximus**, an app for anesthesiologists: a clinical RAG chat on the OpenAI Responses API with file_search.
-- **Coppay**, a fintech: LLM credit assessments with gpt-oss-120b at ~R$0.01 each. The analyst makes the call.
-- **Rota Protegida**, face recognition for a city's schools: AuraFace embeddings in Cloudflare Vectorize, with AWS Rekognition for uncertain matches and human review after that.
+## Public code & open-source proof
 
-Most of this code belongs to clients and is private. The Tazz and Dental Smart case studies cover the architecture and the decisions; the site covers the rest.
+| Project | Focus | Verified metrics & highlights |
+|---|---|---|
+| [agente-concierge](https://github.com/evertonresende/agente-concierge) | Stateful agent (Cloudflare Workers + DO SQLite) | Framework-free tool loop, **$0.0026/conversation**, 1,604 Vitest tests, 3-layer evals (**99.4%** dev / **91.7%** SHA-256-sealed holdout), zero-LLM-argument commit tool |
+| [hybrid-voice-kit](https://github.com/evertonresende/hybrid-voice-kit) | Hybrid edge voice pipeline (Python, ONNX) | Local wake word/VAD/STT/TTS; frozen 0.5B linear head routes **57.0%** (102/179) locally at **92.2%** precision; `parakeet-v3-int8` WER **0.049753** on 200 FLEURS `pt_br`; **677** tests |
+| [ptbr-wakeword-trainer](https://github.com/evertonresende/ptbr-wakeword-trainer) | PyTorch wake-word training (pt-BR) | Speaker-disjoint Piper + Kokoro-82M synthesis, **84.2% recall** at 1.41 FA/h on unseen voices (`jabuti`), streaming TFLite vs ONNX parity **1.14e-5** |
+| [agent-evals-demo](https://github.com/evertonresende/agent-evals-demo) | Agent eval harness & CI gate (TypeScript) | 40 synthetic cases (10 adversarial: prompt injection, indirect tool injection, IDOR), numeric grounding guardrail, LLM-as-judge calibrated on 26 hand labels (Cohen's kappa), CI gate (stub mode: **7 → 0** unsafe replies; live run next) |
+| [maelstrom-txn-register](https://github.com/evertonresende/maelstrom-txn-register) | Distributed systems (Python stdlib) | Jepsen Maelstrom `txn-rw-register` node: LWW with per-tx Lamport timestamps + gossip, totally available under partitions with Read Committed (**0 anomalies** across ~17k txns/run) |
+| [prova-backend-ia](https://github.com/evertonresende/prova-backend-ia) | FastAPI + LangChain/LangGraph + FAISS | Stateful LangGraph checkpointer + LangSmith tracing + `intfloat/multilingual-e5-small` asymmetric semantic search (`IndexFlatIP`), atomic disk cache, **123** offline CI tests |
+
+### Open-source contribution
+
+- **[devops-thiago/ThrillhouseBot#1429](https://github.com/devops-thiago/ThrillhouseBot/pull/1429)** *(merged PR)* — `+1,377 / -61` lines across 23 Java/Quarkus files: context budgeting (`DiffBudgetPlanner`) and indirect prompt-injection fencing for static analysis alerts in AI pull-request reviews.
 
 ## How I work
 
-I design the architecture and the acceptance criteria, coding agents write most of the code, and I review it, debug it and own what goes to production.
+- **Deterministic code first:** when an LLM does not beat deterministic logic, I don't ship one (1,458 benchmark calls across 10 models on financial reconciliation proved deterministic `Decimal` code matched results at $0 and 0 ms).
+- **Eval-gated delivery:** verifiable specs before code, isolated git worktrees for parallel execution, cross-model review and green tests/evals before merge.
 
 ## Stack
 
-- **AI:** OpenAI, Anthropic, Groq and Workers AI models · agents and tool calling · RAG · structured output · guardrails · LLM-as-judge · evals · speech-to-text
-- **Code:** TypeScript, Python, SQL · Hono, FastAPI, Node.js · React, Next.js, React Native / Expo
-- **Infra:** Cloudflare (Workers, Durable Objects, Queues, D1, R2, Vectorize, AI Gateway) · Postgres, Supabase · AWS · Docker · GitHub Actions
+- **AI & Agents:** Anthropic, OpenAI (Responses API), Workers AI · stateful tool loops · Prompt Caching · context compaction · MCP servers (stdio / Streamable HTTP, OAuth 2.1) · guardrails & evals · RAG & FAISS
+- **Edge ML:** PyTorch · ONNX Runtime · TFLite · Silero VAD · Parakeet / Whisper · Piper / Kokoro · AuraFace
+- **Backend & Infra:** TypeScript · Python · SQL · Cloudflare (Workers, Durable Objects, Queues, D1, R2, Vectorize, AI Gateway) · Postgres / Supabase (RLS) · AWS · Hono · FastAPI · GitHub Actions
