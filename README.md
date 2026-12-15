@@ -1,6 +1,6 @@
 # Everton Resende
 
-**AI Engineer · Forward Deployed Engineer (FDE)** · 7+ years in software engineering (TypeScript, Node.js, Python)
+**AI Engineer · Forward Deployed Engineer (FDE)** · 7+ years in software engineering (Python, TypeScript, Node.js)
 
 Pará de Minas, MG, Brazil · Remote (UTC-3) · Focused on a dedicated full-time role (CLT or B2B/PJ)
 
@@ -52,6 +52,7 @@ Client repositories are private; architecture, trade-offs and measured outcomes 
 
 - **[agent-evals-demo](https://github.com/evertonresende/agent-evals-demo)** — Eval harness (`40` synthetic cases, `10` adversarial incl. indirect injection & IDOR), numeric guardrail and calibrated judge (`kappa 1.0`, `26` hand labels): **`0` unsafe replies**, **`100%`** intent/handoff/citations, **`$0.37/run`** (`gemini-3.8-flash` + `gemini-4-hydrogen`).
 - **[maelstrom-txn-register](https://github.com/evertonresende/maelstrom-txn-register)** — Jepsen Maelstrom `txn-rw-register` in stdlib Python (Lamport LWW + gossip, Read Committed): **`0` anomalies** across `~17k txns/run`.
+- **[prova-backend-ia](https://github.com/evertonresende/prova-backend-ia)** — Reference Python AI backend (`FastAPI`, `LangChain`, `LangGraph`, `LangSmith`, `FAISS` + `multilingual-e5-small` semantic search): **`123` offline CI tests**.
 - **[devops-thiago/ThrillhouseBot#1429](https://github.com/devops-thiago/ThrillhouseBot/pull/1429)** *(merged OSS PR)* — `+1,377/-61` across `23` Java/Quarkus files adding a context budget planner and indirect prompt-injection fencing for AI PR reviews.
 
 ---
@@ -73,6 +74,6 @@ Client repositories are private; architecture, trade-offs and measured outcomes 
 
 ## Stack
 
-- **AI & Agents:** Anthropic · OpenAI (Responses API) · Workers AI · stateful tool loops · Prompt Caching · context compaction · MCP servers (OAuth 2.1) · guardrails & evals · RAG / FAISS
-- **Edge ML & Voice:** PyTorch · ONNX Runtime · TFLite · Qwen2.5 · Parakeet / Whisper · AuraFace · wake-word & VAD pipelines
-- **Backend & Infra:** TypeScript · Node.js · Python · SQL · Cloudflare (Workers, Durable Objects, Vectorize, AI Gateway) · Postgres / Supabase (RLS) · AWS · FastAPI · React · Docker
+- **AI, LLMs & Agents:** OpenAI · Anthropic · Gemini · AWS Bedrock · GCP Vertex AI · Workers AI · Stateful & Stateless Agents · RAG & Vector Search (FAISS, Vectorize, Embeddings) · Prompt & Context Engineering · Tool / Function Calling · MCP (OAuth 2.1) · Evals, Guardrails, LLM Observability & LLMOps · LangGraph · LangChain · LangSmith · Agno · Prompt Caching
+- **ML, Fine-tuning & Edge:** Fine-tuning · PyTorch · ONNX Runtime · TFLite · Qwen2.5 · Parakeet / Whisper · AuraFace · Wake-word & VAD pipelines
+- **Backend, Cloud & DevOps:** Python · TypeScript · Node.js · SQL · FastAPI · Hono · React / Next.js · PostgreSQL / Supabase (RLS) · AWS (Bedrock, Rekognition, S3, Lambda, EC2, Aurora) · GCP (Vertex AI) · Cloudflare (Workers, Durable Objects, Vectorize, AI Gateway) · Docker · Kubernetes · CI/CD (GitHub Actions) · Observability (Sentry, LangSmith) · Claude Code
