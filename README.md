@@ -1,6 +1,6 @@
 # Everton Resende
 
-**AI Engineer** · 7+ years in software engineering (TypeScript, Node.js, Python)
+**AI Engineer · Forward Deployed Engineer (FDE)** · 7+ years in software engineering (TypeScript, Node.js, Python)
 
 Pará de Minas, MG, Brazil · Remote (UTC-3) · Focused on a dedicated full-time role (CLT or B2B/PJ)
 
@@ -58,7 +58,7 @@ Client repositories are private; architecture, trade-offs and measured outcomes 
 
 ## Background
 
-- **Oct 2025 – Nov 2026 · AI Engineer · Independent Consulting (B2B)** — Scoped parallel engagements across 6 production products (`Coppay`, `Tazz`, `Davions`, `Rota Protegida`, `Maximus`, `Dental Smart`). Cycle concluded — currently focused on a dedicated full-time role.
+- **Oct 2025 – Nov 2026 · AI Engineer / Forward Deployed Engineer (FDE) · Independent Consulting (B2B)** — Scoped parallel engagements across 6 production products (`Coppay`, `Tazz`, `Davions`, `Rota Protegida`, `Maximus`, `Dental Smart`). Cycle concluded — currently focused on a dedicated full-time role.
 - **Nov 2022 – Oct 2025 (3 years) · Software Developer · Softplan** *(CLT, remote)* — Enterprise systems for Public Prosecutor's and Attorney General's Offices (`TypeScript, Node.js, React, SQL, AWS, Docker`), embedded with the product team on problem definition, prioritization, backlog and roadmap; recognized `10×` in Softplayer A+.
 - **Nov 2021 – Oct 2022 · Freelance Developer** — Custom web systems and integrations on demand.
 - **Nov 2018 – Oct 2021 (3 years) · Software Developer · FAPAM** *(CLT, hybrid)* — Academic portal serving `4,000+` students.
