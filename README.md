@@ -2,7 +2,7 @@
 
 **AI Engineer** · 7+ years in software engineering (TypeScript, Node.js, Python)
 
-Pará de Minas, MG, Brazil · Remote (UTC-3) · **100% available for a full-time dedicated role** (CLT or PJ/B2B in Brazil, remote; teams interviewing in Portuguese)
+Pará de Minas, MG, Brazil · Remote (UTC-3) · Focused on a dedicated full-time role (CLT or B2B/PJ)
 
 [evertonresende.com/en](https://evertonresende.com/en) ([PT](https://evertonresende.com)) · [CV (EN)](https://evertonresende.com/cv-everton-resende-en.pdf) · [CV (PT)](https://evertonresende.com/cv-everton-resende.pdf) · [LinkedIn](https://linkedin.com/in/evertonresende) · [contato@evertonresende.com](mailto:contato@evertonresende.com)
 
@@ -14,27 +14,27 @@ Pará de Minas, MG, Brazil · Remote (UTC-3) · **100% available for a full-time
 
 Client repositories are private; architecture, trade-offs and measured outcomes are documented in the case studies:
 
-- **[Coppay](https://evertonresende.com/en/projects/coppay)** *(Credit & BaaS digital account)*
-  - **Business:** Manual credit underwriting across multiple bureaus and mobile/BaaS onboarding with strict financial compliance.
-  - **Decisions & trade-offs:** Fixed-schema LLM credit review (`gpt-oss-120b`) combining 4 sources (payroll, credit bureau, Central Bank SCR, and simulations) with 30-day reuse; Expo mobile app shipped to both stores; Asaas BaaS BFF built with `webhooks-as-hint`, `AES-GCM`, `safeToRetry` and an immutable audit log; Python WhatsApp agent (Agno + FastAPI) with server-side anti-IDOR.
-  - **Result:** Estimated `~R$ 0.01`/review (validated Jun–Jul 2026), BFF backed by `61` test files (`80%` coverage), and anti-IDOR tools validated across `6` live scenarios with simulated tools (including prompt injection; built, not deployed to end users).
+- **[Coppay](https://evertonresende.com/en/projects/coppay)** *(Fintech · Credit & BaaS)*
+  - **Business:** Credit analysts needed to underwrite loans from real Central Bank debt (SCR) without paying for duplicate bureau queries, while keeping a digital account compliant in production.
+  - **Decisions & trade-offs:** Cloudflare Workers BFF with per-CPF locking and 30-day reuse + fixed-schema LLM credit review (`gpt-oss-120b`) assisting analysts without deciding alone; Cronos→Asaas BaaS migration with idempotent webhooks blocking duplicate charges/retries and immutable audit logs.
+  - **Result:** Estimated `~R$ 0.01`/review (30-day reuse, `100`/day cap), mobile app live on both stores, and Asaas BFF backed by `61` test files (`80%` coverage).
 
-- **[Tazz](https://evertonresende.com/en/projects/tazz)** *(Mobility)*
-  - **Business:** High human-support escalation rate, slow fallback and legacy Firebase sprawl alongside Pix payment flows.
-  - **Decisions & trade-offs:** Stateful agent on Durable Objects SQLite + Postgres fencing token + Circuit Breaker; intentionally skipped RAG in the MVP in favor of a curated knowledge base (ADR-08); 5-layer guardrail + calibrated judge (`55/55`); `tazz-mcp` (OAuth 2.1); migrated `100+` Cloud Functions to `8` Cloudflare Workers in `~47.5 h`; Pix flows with a zero-deps PCI vault.
-  - **Result:** Evals rose **`10 → 23/31`**, human handoffs fell **`80.6% → 38.7%`**, KB accuracy reached **`60% → 100%` (`48/48`)**, and fallback latency dropped **`33s → 3s`**.
+- **[Tazz](https://evertonresende.com/en/projects/tazz)** *(Mobility · Scale & Support Agent)*
+  - **Business:** ~335 support messages/day across 5 channels with 80%+ human escalation, slow fallback and a GCP backend hitting its 20 vCPU regional quota.
+  - **Decisions & trade-offs:** Separated per-conversation state in Durable Objects (fencing tokens, Circuit Breaker) from a stateless runtime with 5-layer guardrails and a calibrated judge (`55/55`) — intentionally skipping vector RAG in favor of ~5 KB of curated docs; migrated `100+` Cloud Functions to `8` Cloudflare Workers in `~47.5 h` and shipped Pix flows over a double-entry ledger.
+  - **Result:** Evals rose **`10 → 23/31`** (same model), human handoffs fell **`80.6% → 38.7%`**, KB accuracy reached **`100%` (`48/48`)**, and fallback latency dropped **`33s → 3s`**.
 
 - **[Davions](https://evertonresende.com/en/projects/davions)** *(SaaS for photographers)*
-  - **Business:** No-code (Lovable) product hitting reliability, financial-escrow and LLM unit-economics limits.
-  - **Decisions & trade-offs:** Rebuilt into `10` Cloudflare Workers + Supabase RLS + Pix accounting escrow proven under PostgreSQL 16 concurrency; built the **Ion** operational agent with 1h Prompt Caching (`5%` cache-read cost), Haiku → Sonnet routing (`20×` input gap), writes gated behind explicit human confirmation, and AST guards in CI; shipped `admin-mcp` (OAuth 2.1 + MFA + HMAC).
-  - **Result:** **`~13.5k` Vitest + `246` PGlite tests**; Ion running at **`$0.026/turn`** (`p90 $0.065`).
+  - **Business:** No-code product (Lovable) hitting multi-tenant reliability, Pix escrow and LLM unit-economics limits.
+  - **Decisions & trade-offs:** Rebuilt into `10` Cloudflare Workers + Supabase RLS + Pix accounting escrow proven under PostgreSQL 16 concurrency; built the **Ion** operational agent with 1h Prompt Caching (`5%` read cost), `20×` Haiku→Sonnet routing, writes gated behind explicit human confirmation, per-request cost telemetry enforced in CI, and `admin-mcp` (OAuth 2.1 + MFA).
+  - **Result:** Ion running at **`$0.026/turn`** (`p90 $0.065`) backed by **`~13.5k` Vitest + `246` PGlite tests**.
 
-- **[Rota Protegida](https://evertonresende.com/en/projects/rota-protegida)** *(School biometrics — municipal government)*
-  - **Business:** Cloud facial recognition on raw camera feeds was cost-prohibitive and carried strict minor-data (LGPD) requirements.
-  - **Decisions & trade-offs:** Built solo (`637` commits) as a 3-tier cascade — camera motion filtering (`~28k → ~300–800 frames/day`), AuraFace ONNX on VPS + Cloudflare Vectorize, and AWS Rekognition strictly in the gray zone + human review; disabled AdaFace after an `862`-event ablation (`0` rescues, `45` false rejections); `P5/P95` quality gate, closed-loop anti-lookalike and LGPD enforced in code.
-  - **Result:** **`17–27×` cheaper** than direct cloud facial recognition with auditable privacy controls.
+- **[Rota Protegida](https://evertonresende.com/en/projects/rota-protegida)** *(Public sector · School biometrics)*
+  - **Business:** Real-time school attendance with parent alerts under strict minor-data (LGPD) rules and a tight public budget where cloud-only facial recognition broke unit economics.
+  - **Decisions & trade-offs:** 3-tier cascade filtering on the edge (camera motion filtering + VPS Python/AuraFace ONNX + Cloudflare Vectorize) and calling AWS Rekognition only in the gray zone with data locked to the Brazil region (LGPD enforced in code); disabled AdaFace after an `862`-event ablation showed zero gain.
+  - **Result:** **`17–27×` cheaper** than direct cloud facial recognition, shipped to the municipality with auditable privacy controls and RIPD.
 
-**Additional production systems:** **[Maximus](https://evertonresende.com/en/projects/maximus)** *(healthcare)* — OpenAI Responses API / `file_search` + disconnect-resilient SSE with `900s` thread lease · **[Dental Smart](https://evertonresende.com/en/projects/dental-smart)** *(healthtech)* — multi-tenant Supabase RLS + thousands of clinical notes transcribed and structured via Whisper + Llama 3.3 70B.
+**Additional production systems:** **[Maximus](https://evertonresende.com/en/projects/maximus)** *(healthcare)* — OpenAI Responses API stateful RAG across 3 segregated vector stores, disconnect-resilient SSE and `900s` concurrency leases · **[Dental Smart](https://evertonresende.com/en/projects/dental-smart)** *(healthtech)* — multi-tenant Postgres RLS + thousands of clinical notes transcribed and structured via Whisper + Llama 3.3 70B as dentist-reviewed drafts.
 
 ---
 
@@ -58,7 +58,7 @@ Client repositories are private; architecture, trade-offs and measured outcomes 
 
 ## Background
 
-- **Oct 2025 – Nov 2026 · AI Engineer · Independent Consulting (B2B)** — Scoped parallel engagements across 6 production products (`Coppay`, `Tazz`, `Davions`, `Rota Protegida`, `Maximus`, `Dental Smart`). Engagements concluded; now 100% available for a full-time dedicated role in one company.
+- **Oct 2025 – Nov 2026 · AI Engineer · Independent Consulting (B2B)** — Scoped parallel engagements across 6 production products (`Coppay`, `Tazz`, `Davions`, `Rota Protegida`, `Maximus`, `Dental Smart`). Cycle concluded — currently focused on a dedicated full-time role.
 - **Nov 2022 – Oct 2025 (3 years) · Software Developer · Softplan** *(CLT, remote)* — Enterprise systems for Public Prosecutor's and Attorney General's Offices (`TypeScript, Node.js, React, SQL, AWS, Docker`), embedded with the product team on problem definition, prioritization, backlog and roadmap; recognized `10×` in Softplayer A+.
 - **Nov 2021 – Oct 2022 · Freelance Developer** — Custom web systems and integrations on demand.
 - **Nov 2018 – Oct 2021 (3 years) · Software Developer · FAPAM** *(CLT, hybrid)* — Academic portal serving `4,000+` students.
